@@ -1,0 +1,29 @@
+package web.handler;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
+public class WelcomeServlet extends HttpServlet {
+
+	private static final long serialVersionUID = 1L;
+
+	@Override
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+			throws ServletException, IOException {
+
+		resp.setContentType("text/html;charset=UTF-8");
+
+		PrintWriter writer = resp.getWriter();
+		writer.println("<html>");
+		writer.println("<head><title>Welcome</title></head>");
+		writer.println("<body>");
+		writer.println("<h2>Welcome, server is running!</h2>");
+		writer.println("</body>");
+		writer.println("</html>");
+	}
+}
